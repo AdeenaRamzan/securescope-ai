@@ -7,9 +7,36 @@ const _inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const _geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: 'SecureScope AI — Python Vulnerability Scanner Dashboard',
+  metadataBase: new URL("https://securescope-ai.vercel.app"),
+  title: 'SecureScope AI — AI-Powered Python Vulnerability Scanner',
   description: 'AI-powered Python vulnerability scanner with 3-phase analysis: ensemble ML (ANN, XGBoost, LightGBM), BiLSTM sequence models, and CodeBERT + RAG explanations. Detect SQL injection, hardcoded secrets, command injection, and more.',
   generator: 'v0.app',
+  alternates: {
+    canonical: 'https://securescope-ai.vercel.app',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: 'https://securescope-ai.vercel.app',
+    siteName: 'SecureScope AI',
+    title: 'SecureScope AI — AI-Powered Python Vulnerability Scanner',
+    description: 'AI-powered Python vulnerability scanner with 3-phase analysis: ensemble ML (ANN, XGBoost, LightGBM), BiLSTM sequence models, and CodeBERT + RAG explanations.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'SecureScope AI — AI-Powered Python Vulnerability Scanner Preview Card',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'SecureScope AI — AI-Powered Python Vulnerability Scanner',
+    description: 'AI-powered Python vulnerability scanner with 3-phase analysis: ensemble ML (ANN, XGBoost, LightGBM), BiLSTM sequence models, and CodeBERT + RAG explanations.',
+    images: ['/og-image.png'],
+  },
   icons: {
     icon: [
       {
