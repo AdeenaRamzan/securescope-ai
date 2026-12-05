@@ -21,7 +21,7 @@ CODEBERT_DIR = MODELS_DIR / "codebert_binary"
 CODEBERT_THRESHOLD = 0.23
 CODEBERT_MAX_LEN = 512
 EMBEDDING_MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
-GROQ_MODEL = "llama-3.1-8b-instant"
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 _resources: Dict = {}
 _load_error: Optional[str] = None
@@ -800,18 +800,23 @@ Most relevant OWASP document name.
 
     start = time.perf_counter()
     try:
-        response = _resources["groq"].chat.completions.create(
-            model=GROQ_MODEL,
-            messages=[
+        request_kwargs = {
+            "model": GROQ_MODEL,
+            "messages": [
                 {
                     "role": "system",
                     "content": "Return only DANGER, FIX, and REF sections.",
                 },
                 {"role": "user", "content": prompt},
             ],
-            temperature=0.1,
-            max_tokens=450,
-        )
+            "temperature": 0.1,
+            "max_tokens": 1500,
+        }
+        if "gpt-oss" in GROQ_MODEL:
+            # GPT-OSS reasoning tokens share the completion budget; keep reasoning light and fast.
+            request_kwargs["extra_body"] = {"reasoning_effort": "low"}
+
+        response = _resources["groq"].chat.completions.create(**request_kwargs)
         LOGGER.info(
             "Groq explanation latency %.2f ms",
             (time.perf_counter() - start) * 1000,
